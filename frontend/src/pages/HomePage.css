@@ -1,0 +1,65 @@
+.hero {
+  background: linear-gradient(135deg, #fdf2f8 0%, #fef9f4 50%, #f8e1f4 100%);
+  text-align: center;
+  padding: 80px 20px 60px;
+  margin-bottom: 40px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: var(--text-light);
+  max-width: 500px;
+  margin: 0 auto 28px;
+}
+
+.filters-section {
+  padding-top: 20px;
+}
+
+.filters-section h2 {
+  font-size: 2rem;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.search-input, .filters select {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-family: "Inter", sans-serif;
+  background: var(--bg-white);
+  color: var(--text);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  padding-bottom: 60px;
+}
+
+.no-products {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 1.1rem;
+  padding: 40px;
+}
