@@ -1,19 +1,30 @@
 .navbar {
   position: fixed;
   top: 0;
+  left: 0;
   width: 100%;
-  background: var(--bg-white);
-  backdrop-filter: blur(10px);
+  background: rgba(250, 246, 240, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid var(--border-light);
   box-shadow: var(--shadow);
   z-index: 1000;
-  height: 70px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+body.dark .navbar {
+  background: rgba(20, 24, 31, 0.85);
+  border-color: var(--border-light);
 }
 
 .nav-container {
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 20px;
-  height: 100%;
+  padding: 0 24px;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -24,87 +35,185 @@
   font-size: 1.6rem;
   font-weight: 700;
   color: var(--primary);
-  letter-spacing: -0.5px;
+  letter-spacing: 2px;
+  position: relative;
+}
+
+.nav-logo::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 25px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
 }
 
 .nav-links {
   display: flex;
-  gap: 30px;
+  gap: 36px;
+  align-items: center;
 }
 
 .nav-link {
+  font-size: 0.95rem;
   font-weight: 500;
   color: var(--text);
-  transition: color 0.2s;
+  letter-spacing: 0.5px;
+  opacity: 0.85;
 }
-.nav-link:hover { color: var(--primary); }
+
+.nav-link:hover { 
+  color: var(--primary); 
+  opacity: 1;
+  transform: translateY(-1px);
+}
 
 .admin-link {
   color: var(--gold);
   font-weight: 600;
+  border: 1px solid var(--gold);
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.admin-link:hover {
+  background: var(--gold);
+  color: #fff;
 }
 
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
 }
 
-.cart-icon {
+/* Nav Icons and Badges */
+.nav-icon-btn {
   position: relative;
-  font-size: 1.5rem;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  padding: 4px;
 }
 
-.cart-badge {
+.nav-icon-btn:hover {
+  transform: scale(1.15);
+}
+
+.badge {
   position: absolute;
-  top: -8px;
-  right: -12px;
-  background: var(--primary);
-  color: #fff;
-  font-size: 0.7rem;
+  top: -6px;
+  right: -8px;
+  font-size: 0.65rem;
   font-weight: 700;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #fff;
+  border: 1.5px solid var(--bg-white);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.badge-wishlist {
+  background: var(--primary);
+}
+
+.badge-cart {
+  background: var(--gold);
 }
 
 .user-menu {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
+  border-left: 1.5px solid var(--border);
+  padding-left: 16px;
 }
 
 .user-name {
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 0.9rem;
   color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.user-name:hover {
+  color: var(--primary);
 }
 
 .btn-logout {
   background: none;
-  border: 1px solid #ddd;
-  padding: 6px 16px;
-  border-radius: 20px;
-  font-size: 0.85rem;
+  border: 1px solid var(--border);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 500;
   color: var(--text-light);
+  transition: var(--transition);
 }
+
 .btn-logout:hover {
   border-color: var(--primary);
   color: var(--primary);
+  background: rgba(197, 75, 108, 0.05);
 }
 
 .nav-login-btn {
-  padding: 8px 20px !important;
+  padding: 10px 24px !important;
   font-size: 0.85rem !important;
 }
 
 .btn-toggle {
-  background: transparent;
-  border: 1px solid var(--border);
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 0.95rem;
+  background: var(--bg-cream);
+  border: 1.5px solid var(--border);
+  padding: 8px;
+  border-radius: 12px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
 }
-.btn-toggle:hover { background: rgba(0,0,0,0.05); }
+
+.btn-toggle:hover { 
+  background: var(--border-light);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; /* Hide basic nav link list on small screen to save space */
+  }
+  
+  .navbar {
+    height: 70px;
+  }
+  
+  .nav-logo {
+    font-size: 1.3rem;
+  }
+  
+  .nav-actions {
+    gap: 14px;
+  }
+  
+  .user-menu {
+    border-left: none;
+    padding-left: 0;
+  }
+  
+  .user-name {
+    display: none; /* Hide name, just show logout or profile button on tiny screens */
+  }
+}

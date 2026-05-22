@@ -16,6 +16,7 @@ import MyOrders from "./pages/MyOrders";
 import OrderDetailPage from "./pages/OrderDetailPage";
 import "./App.css";
 import ProfilePage from "./pages/ProfilePage";
+import WishlistPage from "./pages/WishlistPage";
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
           <Route path="/my-orders" element={<MyOrders />} />
           <Route path="/order/:id" element={<OrderDetailPage />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/wishlist" element={<WishlistPage />} />
         </Routes>
       </main>
       <Footer />

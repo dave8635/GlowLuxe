@@ -6,7 +6,7 @@ import "./Navbar.css";
 
 function Navbar() {
   const { user, logout } = useAuth();
-  const { cartCount } = useCart();
+  const { cartCount, wishlist } = useCart();
   const navigate = useNavigate();
   const [dark, setDark] = useState(() => {
     try { return localStorage.getItem("darkMode") === "true"; } catch { return false; }
@@ -26,7 +26,7 @@ function Navbar() {
     <nav className="navbar">
       <div className="nav-container">
         <Link to="/" className="nav-logo">
-          ✦ GlowLuxe
+          ✦ GLOWLUXE
         </Link>
 
         <div className="nav-links">
@@ -45,15 +45,21 @@ function Navbar() {
           >
             {dark ? "☀️" : "🌙"}
           </button>
-          <Link to="/cart" className="cart-icon">
-            🛒
-            {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
+          
+          <Link to="/wishlist" className="nav-icon-btn" title="View Wishlist">
+            ❤️
+            {wishlist.length > 0 && <span className="badge badge-wishlist">{wishlist.length}</span>}
           </Link>
 
-                    {user ? (
+          <Link to="/cart" className="nav-icon-btn" title="View Cart">
+            🛒
+            {cartCount > 0 && <span className="badge badge-cart">{cartCount}</span>}
+          </Link>
+
+          {user ? (
             <div className="user-menu">
               <Link to="/profile" className="user-name">
-                👤 {user.name}
+                👤 {user.name.split(" ")[0]}
               </Link>
               <button onClick={handleLogout} className="btn-logout">Logout</button>
             </div>
